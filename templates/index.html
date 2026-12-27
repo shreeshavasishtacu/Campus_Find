@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% block body %}
+<h1>Lost and found</h1>
+<form><input name="q" value="{{ request.args.q }}" aria-label="Search" placeholder="Search">
+<select name="mode" aria-label="Search by">{% for v,t in [("name","Name contains"),("category","Category"),("hash","Exact name (hash)"),("id","ID (hash)")] %}<option value="{{ v }}" {% if request.args.mode==v %}selected{% endif %}>{{ t }}</option>{% endfor %}</select>
+<select name="sort" aria-label="Sort"><option value="">Unsorted</option>{% for v in ["name-bubble","name-insertion","date-bubble","date-insertion"] %}<option {% if request.args.sort==v %}selected{% endif %}>{{ v }}</option>{% endfor %}</select>
+<button>Search</button></form>
+<p>{{ note }}</p>
+{% if match %}<section><h2>Possible matches for {{ match.name }}</h2><p>A suggestion is not proof of ownership.</p>
+{% for points,r,why in matches %}<p><a href="/?mode=id&q={{ r.id }}">#{{ r.id }} {{ r.name }}</a>, score {{ points }}: {{ why|join("; ") }}</p>{% else %}<p>No match yet. Check again after more items are reported.</p>{% endfor %}</section>{% endif %}
+{% if session.reviewer and last %}<form method="post" action="/undo"><input type="hidden" name="token" value="{{ session.token }}"><button>Undo delete of {{ last.name }}</button></form>{% endif %}
+{% for r in records %}<article class="{{ r.type }}"><h3>#{{ r.id }} {{ r.name }}</h3>
+<p>{{ r.type|title }}, {{ r.status }}. {{ r.category }}, {{ r.location }}, {{ r.date }}</p><p>{{ r.description }}</p>
+{% if r.type=="lost" %}<a href="/?match={{ r.id }}">Suggest matches</a>{% elif r.status=="open" %}<details><summary>Claim this item</summary><form method="post" action="/claim/{{ r.id }}"><input type="hidden" name="token" value="{{ session.token }}"><input name="claimant" placeholder="Your name" required><input name="proof" placeholder="Proof of ownership" required><button>Send claim</button></form></details>{% endif %}
+{% if session.reviewer %}<a href="/edit/{{ r.id }}">Edit</a><form method="post" action="/delete/{{ r.id }}"><input type="hidden" name="token" value="{{ session.token }}"><button>Delete</button></form>{% endif %}</article>
+{% else %}<p>No records found.</p>{% endfor %}
+{% endblock %}

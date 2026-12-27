@@ -1,0 +1,11 @@
+body{margin:0;font:16px/1.5 "Trebuchet MS",sans-serif;background:#e8edf0;color:#17252f}
+nav{display:flex;flex-wrap:wrap;gap:1rem;padding:1rem;background:#17252f;color:#fff}
+nav a{color:#fff}
+main{max-width:46rem;margin:auto;padding:1rem}
+input,select,button{font:inherit;padding:.4rem;margin:.2rem 0}
+button{background:#17252f;color:#fff;border:0;cursor:pointer}
+article,section{background:#fff;margin:.8rem 0;padding:.5rem 1rem;border-left:.6rem solid #62788a}
+article.lost{border-color:#b63d32}
+article.found{border-color:#247a5a}
+.stack label{display:grid}
+.flash{background:#ffe9a8;padding:.5rem}

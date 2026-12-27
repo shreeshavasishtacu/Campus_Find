@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block body %}
+<h1>Claim review</h1>
+{% if not session.reviewer %}<form method="post"><input type="hidden" name="token" value="{{ session.token }}"><input type="password" name="password" aria-label="Password" required><button>Sign in</button></form>
+{% else %}{% for c in queue %}<article><h3>{{ loop.index }}. {{ c[2] }} claims record #{{ c[1] }}</h3><p>{{ c[3] }}</p>
+{% if loop.first %}<p>{{ record.name ~ ", " ~ record.location ~ ", " ~ record.status if record else "This record was deleted." }}</p>
+<form method="post"><input type="hidden" name="token" value="{{ session.token }}"><input type="hidden" name="claim" value="{{ c[0] }}"><button name="decision" value="approve">Approve</button> <button name="decision" value="reject">Reject</button></form>{% endif %}</article>
+{% else %}<p>The claim queue is empty.</p>{% endfor %}{% endif %}
+{% endblock %}

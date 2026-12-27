@@ -1,0 +1,8 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>CampusFind</title><link rel="stylesheet" href="/static/style.css"></head>
+<body>
+<nav><strong>CampusFind</strong><a href="/">Items</a><a href="/add">Report item</a><a href="/claims">Reviewer</a><a href="/performance">Performance</a></nav>
+<main>{% for m in get_flashed_messages() %}<p class="flash" role="status">{{ m }}</p>{% endfor %}{% block body %}{% endblock %}</main>
+</body>
+</html>

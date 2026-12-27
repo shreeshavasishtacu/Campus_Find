@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block body %}
+<h1>Performance</h1>
+<div style="overflow-x:auto"><table>
+<tr><th>n</th><th>Operation</th><th>Time (ms)</th><th>Comparisons</th><th>Time complexity</th><th>Space</th></tr>
+{% for row in rows %}<tr>{% for value in row %}<td>{{ value }}</td>{% endfor %}</tr>{% endfor %}
+</table></div>
+{% endblock %}
