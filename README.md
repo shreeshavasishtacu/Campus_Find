@@ -3,7 +3,7 @@
 A campus lost and found web app built with Python, Flask and SQLite, using data structures and algorithms.
 
 **GitHub Repository:** https://github.com/shreeshavasishtacu/Campus_Find  
-**Live URL:** Pending Render deployment (see [Deploy on Render](#deploy-on-render))
+**Live URL:** https://campus-find-m881.onrender.com
 
 ## Setup
 
