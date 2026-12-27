@@ -102,9 +102,4 @@ The data set has 60 synthetic records with repeated names, one record with no po
 
 The data structures were separated from storage and web routes. Behaviour was checked with automated tests, and performance was measured at 50, 100 and 500 records.
 
-## References
 
-1. Chanakya University, "CampusFind: Project Problem Statement," DSA Mini-Project, 2026.
-2. Pallets, "Flask Documentation." [Online]. Available: https://flask.palletsprojects.com
-3. SQLite, "SQLite Documentation." [Online]. Available: https://sqlite.org/docs.html
-4. T. H. Cormen, C. E. Leiserson, R. L. Rivest, and C. Stein, *Introduction to Algorithms*, 4th ed. Cambridge, MA, USA: MIT Press, 2022.
