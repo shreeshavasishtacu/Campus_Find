@@ -152,6 +152,24 @@ def review():
     return render_template("claims.html", queue=queue, record=record)
 
 
+@app.post("/logout")
+def logout():
+    session.pop("reviewer", None)
+    flash("Signed out.")
+    return redirect(url_for("review"))
+
+
 @app.route("/performance")
 def performance():
-    return render_template("performance.html", rows=benchmark.run())
+    undo_depth = 0
+    node = deleted.top
+    while node:
+        undo_depth += 1
+        node = node.next
+    return render_template(
+        "performance.html",
+        rows=benchmark.run(),
+        total_records=registry.records.size,
+        pending_claims=claims.items.size,
+        undo_depth=undo_depth,
+    )

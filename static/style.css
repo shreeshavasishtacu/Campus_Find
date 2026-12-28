@@ -1,11 +1,21 @@
 body{margin:0;font:16px/1.5 "Trebuchet MS",sans-serif;background:#e8edf0;color:#17252f}
-nav{display:flex;flex-wrap:wrap;gap:1rem;padding:1rem;background:#17252f;color:#fff}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:1rem;padding:1rem;background:#17252f;color:#fff}
 nav a{color:#fff}
+.nav-logout{margin-left:auto}
+.nav-logout button{background:#b63d32;padding:.3rem .7rem;font-size:.9rem}
 main{max-width:46rem;margin:auto;padding:1rem}
 input,select,button{font:inherit;padding:.4rem;margin:.2rem 0}
-button{background:#17252f;color:#fff;border:0;cursor:pointer}
+button,.btn-link{background:#17252f;color:#fff;border:0;cursor:pointer;text-decoration:none;padding:.4rem .8rem;display:inline-block}
 article,section{background:#fff;margin:.8rem 0;padding:.5rem 1rem;border-left:.6rem solid #62788a}
 article.lost{border-color:#b63d32}
 article.found{border-color:#247a5a}
 .stack label{display:grid}
 .flash{background:#ffe9a8;padding:.5rem}
+.page-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem}
+.perf-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:.8rem}
+.perf-stat{margin:0;padding:.6rem 1rem;display:flex;flex-direction:column}
+.stat-k{font-size:.82rem;color:#516472;text-transform:uppercase}
+.perf-table{width:100%;border-collapse:collapse;font-size:.94rem;margin:.4rem 0}
+.perf-table th,.perf-table td{text-align:left;padding:.5rem .55rem;border-bottom:1px solid #d9e1e6}
+.perf-table th{background:#f1f5f7;font-size:.85rem}
+.perf-canvas{width:100%;height:auto;border:1px solid #e0e6ea;margin:.4rem 0}

@@ -1,7 +1,107 @@
 {% extends "base.html" %}{% block body %}
+<div class="page-head">
 <h1>Performance</h1>
-<div style="overflow-x:auto"><table>
-<tr><th>n</th><th>Operation</th><th>Time (ms)</th><th>Comparisons</th><th>Time complexity</th><th>Space</th></tr>
-{% for row in rows %}<tr>{% for value in row %}<td>{{ value }}</td>{% endfor %}</tr>{% endfor %}
+<a class="btn-link" href="/performance">Re-run benchmark</a>
+</div>
+<div class="perf-summary">
+<section class="perf-stat"><span class="stat-k">Active records</span><strong>{{ total_records }}</strong></section>
+<section class="perf-stat"><span class="stat-k">Pending claims</span><strong>{{ pending_claims }}</strong></section>
+<section class="perf-stat"><span class="stat-k">Undo stack</span><strong>{{ undo_depth }}</strong></section>
+</div>
+<section>
+<h2>Comparisons by input size</h2>
+<canvas id="perfChart" width="680" height="260" class="perf-canvas"></canvas>
+</section>
+<section>
+<h2>Measured runtime and complexity</h2>
+<div style="overflow-x:auto"><table class="perf-table">
+<thead><tr><th>n</th><th>Operation</th><th>Time (ms)</th><th>Comparisons</th><th>Time complexity</th><th>Space</th></tr></thead>
+<tbody>
+{% for row in rows %}
+<tr data-n="{{ row[0] }}" data-op="{{ row[1] }}" data-cmp="{{ row[3] }}">
+<td>{{ row[0] }}</td><td>{{ row[1] }}</td><td>{{ row[2] }}</td><td>{{ row[3] }}</td><td>{{ row[4] }}</td><td>{{ row[5] }}</td>
+</tr>
+{% endfor %}
+</tbody>
 </table></div>
+</section>
+<script>
+(function () {
+    const canvas = document.getElementById("perfChart");
+    if (!canvas || !canvas.getContext) return;
+    const ctx = canvas.getContext("2d");
+    const trs = Array.from(document.querySelectorAll("tbody tr[data-op]"));
+    const sizes = [50, 100, 500];
+    const ops = ["Bubble sort", "Insertion sort", "Linear search"];
+    const colors = ["#b63d32", "#17252f", "#247a5a"];
+
+    function getVal(op, n) {
+        for (let i = 0; i < trs.length; i++) {
+            if (trs[i].dataset.op === op && Number(trs[i].dataset.n) === n) {
+                const v = Number(trs[i].dataset.cmp);
+                return Number.isNaN(v) ? 0 : v;
+            }
+        }
+        return 0;
+    }
+
+    let maxVal = 10;
+    for (let s = 0; s < sizes.length; s++) {
+        for (let k = 0; k < ops.length; k++) {
+            const v = getVal(ops[k], sizes[s]);
+            if (v > maxVal) maxVal = v;
+        }
+    }
+
+    const w = canvas.width;
+    const h = canvas.height;
+    const padL = 62;
+    const padR = 16;
+    const padT = 32;
+    const padB = 40;
+    const plotW = w - padL - padR;
+    const plotH = h - padT - padB;
+
+    ctx.clearRect(0, 0, w, h);
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, w, h);
+
+    ctx.font = "12px Trebuchet MS, sans-serif";
+    ctx.strokeStyle = "#e0e6ea";
+    for (let step = 0; step <= 4; step++) {
+        const y = padT + plotH - (plotH * step) / 4;
+        ctx.beginPath();
+        ctx.moveTo(padL, y);
+        ctx.lineTo(w - padR, y);
+        ctx.stroke();
+        ctx.fillStyle = "#516472";
+        ctx.fillText(String(Math.round((maxVal * step) / 4)), 6, y + 4);
+    }
+
+    const groupW = plotW / sizes.length;
+    const barW = Math.min(34, (groupW - 36) / ops.length);
+    for (let s = 0; s < sizes.length; s++) {
+        const gx = padL + s * groupW + (groupW - barW * ops.length) / 2;
+        for (let k = 0; k < ops.length; k++) {
+            const val = getVal(ops[k], sizes[s]);
+            const barH = Math.max(2, (val / maxVal) * plotH);
+            const x = gx + k * barW;
+            const y = padT + plotH - barH;
+            ctx.fillStyle = colors[k];
+            ctx.fillRect(x, y, barW - 4, barH);
+        }
+        ctx.fillStyle = "#17252f";
+        ctx.fillText("n = " + sizes[s], padL + s * groupW + groupW / 2 - 18, h - 14);
+    }
+
+    let lx = padL;
+    for (let k = 0; k < ops.length; k++) {
+        ctx.fillStyle = colors[k];
+        ctx.fillRect(lx, 10, 12, 12);
+        ctx.fillStyle = "#17252f";
+        ctx.fillText(ops[k], lx + 16, 20);
+        lx += 145;
+    }
+})();
+</script>
 {% endblock %}

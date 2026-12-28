@@ -2,7 +2,7 @@
 <html lang="en">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>CampusFind</title><link rel="stylesheet" href="/static/style.css"></head>
 <body>
-<nav><strong>CampusFind</strong><a href="/">Items</a><a href="/add">Report item</a><a href="/claims">Reviewer</a><a href="/performance">Performance</a></nav>
+<nav><strong>CampusFind</strong><a href="/">Items</a><a href="/add">Report item</a><a href="/claims">Reviewer</a><a href="/performance">Performance</a>{% if session.reviewer %}<form method="post" action="/logout" class="nav-logout"><input type="hidden" name="token" value="{{ session.token }}"><button type="submit">Sign out</button></form>{% endif %}</nav>
 <main>{% for m in get_flashed_messages() %}<p class="flash" role="status">{{ m }}</p>{% endfor %}{% block body %}{% endblock %}</main>
 </body>
 </html>
